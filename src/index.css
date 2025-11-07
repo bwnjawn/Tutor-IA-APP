@@ -1,0 +1,184 @@
+/* src/index.css - Estilos Globales y Paleta de Colores */
+
+/* 1. Definición de la Paleta de Colores y Estilos Base */
+:root {
+  /* Tu Paleta de Colores */
+  --verde-principal: #628f6b;
+  --verde-oscuro: #206d2f;
+  --blanco: #ffffff;
+  --gris-texto: #545454;
+  --gris-borde: #dddddd; 
+  --fondo: #f9f9f9;
+
+  /* Estilo Airbnb */
+  --radius-suave: 8px;
+  --radius-total: 999px;
+  --sombra-suave: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. Reseteo y Tipografía Global */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--fondo);
+  color: var(--gris-texto);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6, p {
+  margin: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 3. Estilos de Inputs (Estilo Airbnb) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radius-suave);
+  font-family: "Noto Sans", sans-serif;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+  margin-top: 5px; 
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--verde-principal);
+  box-shadow: 0 0 0 2px rgba(98, 143, 107, 0.3);
+}
+
+/* 4. Clases de Botones (Reutilizables) */
+.btn {
+  padding: 10px 16px;
+  font-weight: 600;
+  border-radius: var(--radius-suave);
+  border: 1px solid var(--gris-borde);
+  background-color: var(--blanco);
+  color: var(--gris-texto);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background-color: var(--verde-principal);
+  border-color: var(--verde-principal);
+  color: var(--blanco);
+}
+.btn-primary:hover {
+  background-color: var(--verde-oscuro);
+  border-color: var(--verde-oscuro);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--verde-principal);
+  color: var(--verde-principal);
+}
+.btn-outline:hover {
+  background-color: rgba(98, 143, 107, 0.1);
+}
+
+/* 5. Clase de Tarjeta (Card) (Estilo Airbnb) */
+.card {
+  background: var(--blanco);
+  border-radius: var(--radius-suave);
+  box-shadow: var(--sombra-suave);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* 6. Estilos de Navegación (para el Header) */
+.nav-link {
+    text-decoration: none;
+    color: var(--gris-texto);
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: var(--radius-suave);
+    transition: background-color 0.2s ease;
+}
+.nav-link:hover {
+    background-color: var(--fondo);
+}
+
+/* 7. Estilos para el Slider de Precio (Estética) */
+.custom-slider {
+  -webkit-appearance: none; /* Oculta el slider por defecto en WebKit */
+  appearance: none; 
+  width: 100%; /* Ocupa el 100% del ancho (más largo) */
+  height: 8px; /* Grosor de la barra */
+  background: var(--gris-borde);
+  border-radius: var(--radius-suave);
+  outline: none;
+  opacity: 0.9;
+  transition: opacity .2s;
+}
+
+.custom-slider:hover {
+  opacity: 1;
+}
+
+/* Thumb (Handle) - WebKit (Chrome, Safari, Edge) */
+.custom-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px; /* Tamaño del círculo */
+  height: 22px; /* Tamaño del círculo */
+  background: var(--verde-principal); /* Color verde principal */
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid var(--blanco);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* Thumb (Handle) - Mozilla (Firefox) */
+.custom-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  background: var(--verde-principal);
+  border-radius: 50%;
+  cursor: pointer;
+  border: 3px solid var(--blanco);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+/* src/index.css */
+
+/* ... (el resto de tu CSS) ... */
+
+/* Estilos para inputs con iconos */
+.input-with-icon {
+    position: relative;
+    width: 100%;
+}
+
+.input-with-icon .icon {
+    position: absolute;
+    left: 15px; /* Ajusta la posición del icono */
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gris-texto); /* Color del icono */
+    font-size: 1.1em; /* Tamaño del icono */
+    pointer-events: none; /* Asegura que el icono no bloquee clicks en el input */
+}
+
+.input-with-icon input {
+    padding-left: 45px !important; /* Asegura que el texto no se superponga al icono */
+}
